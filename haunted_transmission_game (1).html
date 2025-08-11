@@ -1,0 +1,97 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>The Chill: Haunted Transmission</title>
+    <style>
+        body {
+            background-color: #0b0c10;
+            color: #c5c6c7;
+            font-family: 'Courier New', Courier, monospace;
+            text-align: center;
+        }
+        h1 {
+            color: #66fcf1;
+            text-shadow: 2px 2px #45a29e;
+        }
+        .board {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin: 20px auto;
+            max-width: 600px;
+        }
+        .room {
+            background-color: #1f2833;
+            border: 2px solid #45a29e;
+            padding: 20px;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+        .room:hover {
+            transform: scale(1.05);
+            background-color: #0b0c10;
+        }
+        #log {
+            margin-top: 20px;
+            padding: 10px;
+            background-color: #1f2833;
+            border: 1px solid #45a29e;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        button {
+            background-color: #45a29e;
+            color: #0b0c10;
+            border: none;
+            padding: 10px 20px;
+            margin: 10px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        button:hover {
+            background-color: #66fcf1;
+        }
+    </style>
+</head>
+<body>
+    <h1>The Chill: Haunted Transmission</h1>
+    <div class="board">
+        <div class="room" onclick="enterRoom('Lobby')">Lobby</div>
+        <div class="room" onclick="enterRoom('Archive')">Archive</div>
+        <div class="room" onclick="enterRoom('Transmission Room')">Transmission Room</div>
+        <div class="room" onclick="enterRoom('Mirror Hall')">Mirror Hall</div>
+        <div class="room" onclick="enterRoom('Exit Gate')">Exit Gate</div>
+    </div>
+    <button onclick="drawCard('role')">Draw Role Card</button>
+    <button onclick="drawCard('event')">Draw Event Card</button>
+    <button onclick="drawCard('puzzle')">Draw Puzzle Card</button>
+    <div id="log">Welcome to the haunted transmission. Choose a room or draw a card to begin...</div>
+
+    <script>
+        const roles = ["The Seer", "The Archivist", "The Trickster", "The Whisperer", "The Phantom"];
+        const events = ["A ghost whispers your name...", "Static fills the room...", "A cursed file appears...", "You feel a chill down your spine...", "The lights flicker ominously..."];
+        const puzzles = ["Decode the haunted message: 13-9-19-20", "Find the hidden symbol in the Archive", "Solve the riddle: 'I speak without a mouth...'", "Match the cursed symbols to escape", "Complete the transmission sequence"];
+
+        function enterRoom(roomName) {
+            document.getElementById("log").innerText = `You enter the ${roomName}. Something eerie awaits...`;
+        }
+
+        function drawCard(type) {
+            let card;
+            if (type === 'role') {
+                card = roles[Math.floor(Math.random() * roles.length)];
+                document.getElementById("log").innerText = `Your role is: ${card}`;
+            } else if (type === 'event') {
+                card = events[Math.floor(Math.random() * events.length)];
+                document.getElementById("log").innerText = `Event triggered: ${card}`;
+            } else if (type === 'puzzle') {
+                card = puzzles[Math.floor(Math.random() * puzzles.length)];
+                document.getElementById("log").innerText = `Puzzle challenge: ${card}`;
+            }
+        }
+    </script>
+</body>
+</html>
